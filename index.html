@@ -3,208 +3,1183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hero Creator 32x32</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<title>Ice Blue Avatar Maker</title>
 <style>
-:root{
-  --page:#dcecf5; --shell:#c9d6de; --shell-edge:#9fb1bd; --label:#3d5566;
-  --c0:#e6f7ff; --c1:#a5d8f0; --c2:#3d86b8; --c3:#0c2848;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-:root:not([data-theme="light"]){color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b1620;--shell:#aebcc6;--shell-edge:#7c8d99;--label:#2d4352}}
-:root[data-theme="dark"]{--page:#0b1620;--shell:#aebcc6;--shell-edge:#7c8d99;--label:#2d4352}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* PixelSensei: custom pixel font (16 font pixels per em, 1px each at 16px), embedded so the app works offline */
+@font-face{font-family:"PixelSensei";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAbwAA4AAAAAHKgAAAaVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0ZGVE0cGh4GVgCCWggEEQgKqlCobwE2AiQDgXwLgQAABCAFg04HgSgbUBqzoxVsHCBI+ADZf51Aj51qhxKQyUqYFtHjIUILuaY8YZAPrFVre9nQTgf9pMepr/Ez18mSIETk5J/sHYe61IFH4uH7ucfOfcn/BULHlCcrCVA1EaatrgNaYL/zsw7I76wicis7Eyi53f+KYSZGJRYFUA89/iI3k4CZd79CE5xHQXcTapqcOAPQ/79Bf4/m9kxvYpjcXDGLXSORGEAc3H6SgC32Spg0wOvnem3glwiEZlRArkLdzG52p5Ok6SdyRZL47uUCB/kEClVdv64iUsBGEitbo12v/fZZqK+NV3EHLrqUgzGMf1fxQSHg2/PzH+DLz6IR/NGM/IIAjDYZJRICgYgf/V+P9MTfwuP1veMfVsUwkn5hvWzhlVfefpyVzfW00BEKAQHD0J75oO42I36/0noMN1SSbHTQYU87mGvz5U+7X7yzSDZb9Al7EwnJFUFR9ohy/NRHkyD9H+L/MATHsh3X84MwipM0y4uyqpu2W2+2u/3heCJn2Zrfavj8/oyOjgEV8q9/ALcw7CAM+xowFJaiABKxkJKI4wOWpcFA9M0KCcAwDjBfsB5PWYI6bcSOYbhAFDkueTCIHDMGkKfTYCqqgHP6/FWCkAVgWUVzAHgsHN7vq7Av8IumDF4OMEz6K4mObIGYodpEGZctHTGwsgJVFB3Vgw6zqGiCBHnQeufLta8t3eBK1Q2AVxqU5sbcGByNSHMunjoHU4h4r7jmLOJdy3RsZqD6GAcbo2K5if/q3MZl/B/lZ07nXEzYiH5xz6fqAGqu3qXbG0J6Y6GEE426vfqUbnxC/u6pg3IlzmXbKG7furgH7EN4yIv26gLCpQCDSd4zHWMAES+rSDdjPKNuMAfFBncaUYRRLu9YRrvMrAQJ9TWk1xTTBnSIU4pqntwYWa/LXjF6pRlAx1xdIJi2nKXBeQPiIZdFBCUYmiuCn0IM4KSFCrRK0OLOXdMIC4cw45BUDYekWZXNYx5QsQa1SKJbOCSuxK0tYBi53LsTxxQY18L2b0nB2zHRRoZlLJ5BYv5ca54onmWDdc3DNQ8PfI0EoenAkWsuB3V6ktgmCJy/DnPxPcpfzqNYtpn1GSfiLR2LnIFN19ep4pE8h55T+eNhr57+x/Est8coT9xyO2nKnSqOYWpLHqsjBbUM1u/WfXAPdtLOsK0FTK4CTY1lJocrzEBDsepwmsxXUY7KNNYVCI4BtJ+RxElOABPIlsR+1KZXxkB0mEbKNqhImOSClBuOwSMlgqRFRDtamYHOwJhmTgj8VMsBrQCUuDCLWXVKWmc6tnzAVuUanZJeEfQPfIyjDhm5wcEYmBQN8FRNdUjc0TrASePuTDqmQSfCpFKIA2xcigDqJ1JVXPcCCqjXFaEgiLrK2p0mKaTXjQCz+tkZWUfFagG3CNaGQGCWjgXCFOtQBYhKuEkbcnFit/PRXVrc5mInx7gz39+7733bmb49+23R5ni9qrwVqvq2RcmVKjXX6KCmWW5VpFerX1fOoEq/3C5bD9JsqM2pqieblbPkYM2WZ9XWtXXD7BzGl/iTEVSG10oHCVK+OoNeJ2tkAtllQD4b4S2/z5UzAKv3upMfAZ+7u0G1jVUZfNykCcr2dpzSqdrXp4tY8kEgyJSNDfKJgwymsDbwJzigyWGNoRt5Yzs3tVgA6wtWYzl6m1ZjqLx3VIlDqS85kXP4Nlooljbre+M+Leq77sxsKFlFUVDmjR8tqv8VE0/qr66j6KrhG3FK13oA26du9XGI+Inor9ssvqigrXp3tWUP9GlYtvmzIaX/mk/7vZ/OPYoUe0ortF6MUtSPtws9XiUQ3Dv78/9Ybw4rvcAMh+6jTxd138ifBkMlELw4/Lct5KJB+J9HFXfNh9hDZCJrokVqIKFoeKklBzmyHC1tr0UiBzkaCNVWzzY2XTggKLDOz3IiBze5aGkSyrxoQsKU+uCnqWT5T80IVB4p0H5CgWwpYLSPCDDCVAHCCJsFSPr2ClCY4iGB0gifE+gZ6x8SoG9ETFSIchgmc1Gjy8IpyUjbphSWOjKlNNmrKT1zffXwvsnemm13wX1nXLZrN+CqW6UX+JY6fPW57hew7/zDGaddcMcV/ujAFVemGxuLdqNw9Xq2m2654Jqr6X1TqdQKVV5uIZ/9OKqqiyqKwGoyN/H32K21v3oXl97O/VYMaVq2crTL0DcwNDI2MTUzt7C0YrLYHC6PLxCKxBKpTK5QqtQarc7axtbO3sHROx+3uobin//iDgAA) format("woff2")}
+:root{--lt:#c4f0ff;--md:#7eb6d9;--dk:#325c80;--ink:#0f233c}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--page);display:flex;align-items:center;justify-content:center;padding:16px;
-  font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;color:var(--c3);image-rendering:pixelated}
-main{width:100%;max-width:380px}
-.screen{box-shadow:0 6px 0 var(--c3);background:var(--c1);border:3px solid var(--c3);padding:10px;position:relative;min-height:380px}
-h1{font-size:11px;margin:0 0 10px;text-align:center;color:var(--c3);letter-spacing:1px}
-.top{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
-.frame{background:var(--c0);border:3px solid var(--c3);padding:4px;box-shadow:3px 3px 0 var(--c2)}
-#big{display:block;width:160px;height:160px;image-rendering:pixelated}
-.side{flex:1;min-width:0;font-size:8px;line-height:1.7}
-.side label{display:block;margin-bottom:4px}
-#name{width:100%;font:inherit;font-size:10px;background:var(--c0);color:var(--c3);border:3px solid var(--c3);padding:6px;text-transform:uppercase;outline:none}
-#name:focus{box-shadow:0 0 0 2px var(--c2)}
-.actual{display:flex;align-items:center;gap:8px;margin-top:10px}
-#small{width:32px;height:32px;display:block;image-rendering:pixelated;border:2px solid var(--c3);background:var(--c1)}
-.rows{list-style:none;margin:0 0 10px;padding:0}
-.row{display:flex;align-items:center;font-size:8px;padding:5px 4px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font-family:inherit;color:var(--c3)}
-.row .cur{width:14px;visibility:hidden}
-.row.on{background:var(--c3);color:var(--c0)}
-.row.on .cur{visibility:visible;animation:blink 0.8s steps(2) infinite}
-.row .lab{width:92px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;justify-content:center;
+  background-color:var(--ink);
+  background-image:conic-gradient(var(--dk) 25%,transparent 0 50%,var(--dk) 0 75%,transparent 0);
+  background-size:16px 16px;
+  font-family:"PixelSensei",ui-monospace,Menlo,Consolas,monospace;font-size:16px;line-height:12px;color:var(--ink);
+  -webkit-font-smoothing:none;-moz-osx-font-smoothing:auto;font-smooth:never;image-rendering:pixelated}
+canvas{image-rendering:pixelated;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.row:focus-visible{outline:3px solid var(--dk);outline-offset:2px}
+
+.screen{position:relative;width:100%;max-width:760px;background:var(--md);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:var(--lt);padding:10px 12px;font-size:32px;line-height:24px}
+.panels{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;padding:16px}
+
+.card{background:var(--lt);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--dk);min-width:0}
+.card-head{background:var(--dk);color:var(--lt);padding:6px 8px}
+.card-body{padding:10px}
+.portrait{width:max-content;margin:0 auto;border:4px solid var(--ink);background:var(--md);padding:4px}
+#big{width:192px;height:192px}
+.actual{display:flex;align-items:center;gap:10px;margin-top:10px}
+#small{width:32px;height:32px;border:2px solid var(--ink);background:var(--md)}
+
+.rows{list-style:none;margin:0 0 12px;padding:0}
+.row{display:flex;align-items:center;padding:5px 4px;cursor:pointer}
+.row .lab{width:104px;display:flex;align-items:center;gap:8px}
+.row .lab::before{content:"";flex:none;width:8px;height:8px;background:transparent}
+.row.on .lab::before{background:var(--lt)}
 .row .val{flex:1;text-align:center}
-.arr{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px 6px;font-size:9px}
-.arr:focus-visible,.btn:focus-visible,.row:focus-visible{outline:2px dashed var(--c2);outline-offset:1px}
+.row.on{background:var(--ink);color:var(--lt)}
+.arr{border:0;background:none;padding:2px 6px}
+
 .btns{display:flex;gap:8px}
-.btn{flex:1;font:inherit;font-size:9px;padding:9px 4px;background:var(--c0);color:var(--c3);border:3px solid var(--c3);box-shadow:3px 3px 0 var(--c3);cursor:pointer}
-.btn:active{transform:translate(3px,3px);box-shadow:none}
-.btn.go{background:var(--c3);color:var(--c0)}
-.ready{position:absolute;inset:0;background:var(--c1);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:14px}
+.btn{flex:1;padding:10px 4px;background:var(--lt);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--dk)}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.go{background:var(--ink);color:var(--lt)}
+
+.ready{position:absolute;left:0;right:0;top:44px;bottom:0;background:var(--md);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px}
 .ready.show{display:flex}
-.ready canvas{width:192px;height:192px;image-rendering:pixelated;background:var(--c0);border:3px solid var(--c3);padding:4px;animation:bob 0.6s steps(2) infinite}
-.ready p{font-size:9px;line-height:1.8;margin:0}
-.ready .press{animation:blink 1s steps(2) infinite}
+.ready canvas{width:192px;height:192px;background:var(--lt);border:4px solid var(--ink);padding:4px;box-shadow:4px 4px 0 var(--dk);animation:bob .6s steps(2) infinite}
+.ready p{margin:0;font-size:32px;line-height:32px}
+.ready .btn{flex:none;padding:10px 14px}
+.blink{font-size:16px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:560px){
+  .panels{grid-template-columns:1fr;padding:12px}
+  .header{font-size:16px;line-height:12px}
+  .ready{top:42px}
+}
 </style>
 </head>
 <body>
-<main>
-    <div class="screen" id="screen">
-      <h1>CREATE YOUR HERO</h1>
-      <div class="top">
-        <div class="frame"><canvas id="big" width="32" height="32"></canvas></div>
-        <div class="side">
-          <label for="name">NAME</label>
-          <input id="name" maxlength="8" value="FROST" autocomplete="off" spellcheck="false">
-          <div class="actual"><canvas id="small" width="32" height="32"></canvas><span>32x32</span></div>
+<main class="screen" id="screen">
+  <header class="header"><span>ICE BLUE AVATAR MAKER</span><span>32X32</span></header>
+  <div class="panels">
+    <section class="card">
+      <div class="card-head">PORTRAIT</div>
+      <div class="card-body">
+        <div class="portrait"><canvas id="big" width="32" height="32"></canvas></div>
+        <div class="actual"><canvas id="small" width="32" height="32"></canvas><span>ACTUAL SIZE</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head">OPTIONS</div>
+      <div class="card-body">
+        <ul class="rows" id="rows"></ul>
+        <div class="btns">
+          <button class="btn" id="rand">RANDOM</button>
+          <button class="btn go" id="start">START</button>
         </div>
       </div>
-      <ul class="rows" id="rows"></ul>
-      <div class="btns">
-        <button class="btn" id="rand">RANDOM</button>
-        <button class="btn go" id="start">START</button>
-      </div>
-      <div class="ready" id="ready">
-        <canvas id="rc" width="32" height="32"></canvas>
-        <p id="rtext"></p>
-        <button class="btn" id="back" style="flex:none;padding:9px 14px">EDIT HERO</button>
-      </div>
-    </div>
+    </section>
+  </div>
+  <div class="ready" id="ready">
+    <canvas id="rc" width="32" height="32"></canvas>
+    <p>AVATAR READY!<br><span class="blink">ADVENTURE AWAITS</span></p>
+    <button class="btn" id="back">EDIT AVATAR</button>
+  </div>
 </main>
 <script>
-const P=['#e6f7ff','#a5d8f0','#3d86b8','#0c2848'];
-const OPTS=[
- {k:'skin',l:'SKIN',n:['FROST','SLATE']},
- {k:'hair',l:'HAIR',n:['SHORT','SPIKY','LONG','CAP','BUN','BALD']},
- {k:'hc',l:'HAIR HUE',n:['NIGHT','STORM','SNOW']},
- {k:'eyes',l:'EYES',n:['DOT','TALL','HAPPY','SHADES']},
- {k:'mouth',l:'MOUTH',n:['SMILE','FLAT','OPEN','SMIRK']},
- {k:'outfit',l:'OUTFIT',n:['TEE','ARMOR','HOOD','STRIPE']},
- {k:'extra',l:'EXTRA',n:['NONE','BLUSH','FRECKLES','HEADSET']},
- {k:'bg',l:'BACKDROP',n:['SNOW','PLAIN','NIGHT','PEAKS','DUNGEON','SUNRAY']}
-];
-const SKIN=[0,2],HC=[3,2,0];
-const S={skin:0,hair:0,hc:0,eyes:0,mouth:0,outfit:0,extra:0,bg:0};
-let cur=0;
+/* ICE BLUE AVATAR MAKER: stacks hand-drawn 32x32 pixel layers into a portrait. */
 
-const W=32,HL={3:2,2:0,0:1};
-function draw(ctx){
-  const g=new Array(W*W).fill(1),L=new Array(W*W).fill(0),M=new Array(W*W).fill(0);
-  const ok=(x,y)=>x>=0&&y>=0&&x<W&&y<W;
-  const px=(x,y,c)=>{if(ok(x,y)){g[y*W+x]=c;L[y*W+x]=1}};
-  const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)};
-  const sym=(x,y,w,h,c)=>{r(x,y,w,h,c);r(W-x-w,y,w,h,c)};
-  const sk=SKIN[S.skin],h=HC[S.hc],hl=HL[h];
-  const bcol=sk==0?(h==0?2:3):3, shade=sk==0?1:3;
-  // background sparkles
-  const bg=S.bg,B=(x,y,c)=>{if(ok(x,y))g[y*W+x]=c};
-  const dots=(a,c)=>a.forEach(p=>B(p[0],p[1],c));
-  if(bg==0||bg==3)dots([[3,3],[27,4],[5,19],[28,17],[2,11],[29,10],[7,28],[24,2],[1,24]],0);
-  if(bg==2){for(let i=0;i<W*W;i++)g[i]=3;
-    dots([[3,3],[27,4],[5,19],[28,17],[2,11],[29,10],[7,28],[24,2],[1,24],[20,1]],0);
-    dots([[6,7],[26,9],[3,15],[29,22],[11,1],[4,26],[28,28],[1,5]],2)}
-  if(bg==3)for(let x=0;x<W;x++){const t=Math.min(12+Math.abs(x-3),9+Math.abs(x-28),19+Math.abs(x-15));
-    for(let y=t;y<W;y++)B(x,y,(t<14&&y<t+3)?0:2)}
-  if(bg==4)for(let y=0;y<W;y++)for(let x=0;x<W;x++){const row=y>>2,off=row%2?4:0;
-    B(x,y,(y%4==3||(x+off)%8==7)?3:(y%4==0?1:2))}
-  if(bg==5)for(let y=0;y<W;y++)for(let x=0;x<W;x++)B(x,y,((x+y)>>2)%2?0:1);
-  // neck
-  r(12,21,8,3,3);r(13,21,6,3,sk);r(13,22,6,1,shade);
-  // body
-  r(3,24,26,8,3);sym(3,24,2,1,1);sym(3,25,1,1,1);sym(4,25,1,1,3);
-  const o=S.outfit;
-  if(o==0){r(4,25,24,6,2);sym(9,25,1,3,3)}
-  if(o==1){r(4,25,24,6,0);sym(4,25,5,3,2);r(15,27,2,4,3);r(4,29,24,1,2)}
-  if(o==2){r(4,25,24,6,3);sym(13,27,1,4,0);r(11,29,10,1,2)}
-  if(o==3)for(let y=25;y<31;y++)r(4,y,24,1,y%2?0:2);
-  r(12,24,8,3,3);r(13,24,6,2,sk);r(14,26,4,1,sk);
-  // ears + head
-  sym(6,11,3,5,3);sym(7,12,2,3,sk);
-  r(8,6,16,16,3);r(9,7,14,14,sk);
-  sym(8,6,2,1,1);sym(8,20,2,2,1);sym(9,21,1,1,1);sym(9,7,1,1,3);sym(9,20,1,1,3);
-  r(10,21,12,1,3);
-  // face
-  if(S.extra==1)sym(10,16,3,2,1);
-  if(S.extra==2){const c=sk==0?2:3;sym(10,15,1,1,c);sym(12,15,1,1,c);sym(11,16,1,1,c)}
-  sym(11,10,3,1,bcol);
-  const e=S.eyes;
-  if(e==0){sym(12,12,2,2,3);px(12,12,0);px(18,12,0)}
-  if(e==1){sym(12,11,2,4,3);px(12,11,0);px(18,11,0)}
-  if(e==2){sym(11,13,1,1,3);sym(12,12,2,1,3);sym(14,13,1,1,3)}
-  if(e==3){sym(10,11,5,3,3);r(15,11,2,1,3);px(11,11,2);px(18,11,2)}
-  r(15,16,2,1,shade);
-  const m=S.mouth;
-  if(m==0){sym(12,17,1,1,3);sym(13,18,1,1,3);r(14,18,4,1,3)}
-  if(m==1)r(13,18,6,1,3);
-  if(m==2){r(13,17,6,1,3);sym(13,18,1,1,3);r(14,18,4,1,0);r(14,19,4,1,3);r(15,19,2,1,2)}
-  if(m==3){r(13,18,5,1,3);px(18,17,3);px(19,16,3)}
-  // hair (auto outlined)
-  const hr=(x,y,w,hh)=>{r(x,y,w,hh,h);for(let j=0;j<hh;j++)for(let i=0;i<w;i++)if(ok(x+i,y+j))M[(y+j)*W+x+i]=1};
-  const k=S.hair;
-  const base=()=>{hr(9,3,14,1);hr(8,4,16,3);hr(9,7,14,2);hr(8,7,1,4);hr(23,7,1,4);hr(9,9,5,1);hr(20,9,3,1)};
-  if(k==0||k==2||k==4)base();
-  if(k==2){hr(6,8,3,15);hr(23,8,3,15)}
-  if(k==4){hr(14,0,4,1);hr(13,1,6,2)}
-  if(k==1){[8,12,16,20].forEach(x=>{hr(x+1,1,2,1);hr(x,2,4,3)});hr(8,5,16,2);hr(9,7,14,2);hr(8,7,1,4);hr(23,7,1,4);[9,13,17,21].forEach(x=>hr(x,9,2,1))}
-  if(k==3){hr(9,3,14,1);hr(8,4,16,4);hr(14,2,4,1)}
-  for(let i=0;i<W*W;i++)if(M[i]){const x=i%W,y=(i/W)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const a=x+d[0],b=y+d[1];if(ok(a,b)&&!L[b*W+a]&&!M[b*W+a])g[b*W+a]=3})}
-  if(k!=5){r(11,4,5,1,hl);px(10,5,hl);if(k==1){px(13,3,hl);px(17,3,hl)}}
-  if(k==3)r(7,8,18,2,3);
-  // headset
-  if(S.extra==3){r(8,2,16,1,3);sym(6,3,2,1,3);sym(5,4,1,6,3);sym(4,10,3,7,3);sym(5,11,1,3,2)}
-  for(let i=0;i<W*W;i++){ctx.fillStyle=P[g[i]];ctx.fillRect(i%W,(i/W)|0,1,1)}
-}
-function render(){
-  ['big','small','rc'].forEach(id=>{const c=document.getElementById(id).getContext('2d');draw(c)});
-}
-function buildRows(){
-  const ul=document.getElementById('rows');ul.innerHTML='';
-  OPTS.forEach((o,i)=>{
-    const li=document.createElement('li');
-    li.innerHTML=`<div class="row" data-i="${i}" role="button" tabindex="0"><span class="cur">▶</span><span class="lab">${o.l}</span><button class="arr" data-d="-1" aria-label="Previous ${o.l}">◀</button><span class="val"></span><button class="arr" data-d="1" aria-label="Next ${o.l}">▶</button></div>`;
-    ul.appendChild(li);
+const SIZE = 32;
+const PALETTE = ['#c4f0ff', '#7eb6d9', '#325c80', '#0f233c']; // lightest to darkest
+
+/* Layers are drawn back to front in this order. */
+const DRAW_ORDER = ['backdrop', 'outfit', 'head', 'eyes', 'mouth', 'extra', 'hair'];
+
+/* Each option is 32 rows of 32 characters: '.' = transparent, '0'-'3' = palette index.
+   The menu shows the parts in this order. Add more options to a part's list to grow the menu.
+   Rows may be null for an empty layer (for example NONE). */
+const PARTS = [
+  {
+    key: 'head', label: 'SKIN',
+    options: [
+      { name: 'FROST', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '.............333333.............',
+        '...........3300000033...........',
+        '..........300000000003..........',
+        '..........300000000003..........',
+        '.........30000000000003.........',
+        '.........30000000000003.........',
+        '.........30000000000003.........',
+        '.........30000000000003.........',
+        '.........30003300330003.........',
+        '........3000000000000003........',
+        '........3000000000000003........',
+        '........3000000000000003........',
+        '........3000000000000003........',
+        '.........33000033000033.........',
+        '..........300000000003..........',
+        '..........300000000003..........',
+        '..........300000000003..........',
+        '...........3000000003...........',
+        '...........3300000033...........',
+        '...........3033333303...........',
+        '...........3000000003...........',
+        '...........3000000003...........',
+        '..........300000000003..........',
+        '...........3300000033...........',
+        '.............3333333............',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'MIST', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '.............333333.............',
+        '...........3311111133...........',
+        '..........311111111113..........',
+        '..........311111111113..........',
+        '.........31111111111113.........',
+        '.........31111111111113.........',
+        '.........31111111111113.........',
+        '.........31111111111113.........',
+        '.........31113311331113.........',
+        '........3111111111111113........',
+        '........3111111111111113........',
+        '........3111111111111113........',
+        '........3111111111111113........',
+        '.........33111133111133.........',
+        '..........311111111113..........',
+        '..........311111111113..........',
+        '..........311111111113..........',
+        '...........3111111113...........',
+        '...........3311111133...........',
+        '...........3133333313...........',
+        '...........3111111113...........',
+        '...........3111111113...........',
+        '..........311111111113..........',
+        '...........3311111133...........',
+        '.............3333333............',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'SLATE', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '.............333333.............',
+        '...........3322222233...........',
+        '..........322222222223..........',
+        '..........322222222223..........',
+        '.........32222222222223.........',
+        '.........32222222222223.........',
+        '.........32222222222223.........',
+        '.........32222222222223.........',
+        '.........32223322332223.........',
+        '........3222222222222223........',
+        '........3222222222222223........',
+        '........3222222222222223........',
+        '........3222222222222223........',
+        '.........33222233222233.........',
+        '..........322222222223..........',
+        '..........322222222223..........',
+        '..........322222222223..........',
+        '...........3222222223...........',
+        '...........3322222233...........',
+        '...........3233333323...........',
+        '...........3222222223...........',
+        '...........3222222223...........',
+        '..........322222222223..........',
+        '...........3322222233...........',
+        '.............3333333............',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'INK', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '.............222222.............',
+        '...........2233333322...........',
+        '..........233333333332..........',
+        '..........233333333332..........',
+        '.........23333333333332.........',
+        '.........23333333333332.........',
+        '.........23333333333332.........',
+        '.........23333333333332.........',
+        '.........23332233223332.........',
+        '........2333333333333332........',
+        '........2333333333333332........',
+        '........2333333333333332........',
+        '........2333333333333332........',
+        '.........22333322333322.........',
+        '..........233333333332..........',
+        '..........233333333332..........',
+        '..........233333333332..........',
+        '...........2333333332...........',
+        '...........2233333322...........',
+        '...........2322222232...........',
+        '...........2333333332...........',
+        '...........2333333332...........',
+        '..........233333333332..........',
+        '...........2233333322...........',
+        '.............2222222............',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] }
+    ]
+  },
+  {
+    key: 'hair', label: 'HAIR',
+    options: [
+      { name: 'SHORT', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.............333333.............',
+        '...........3333333333...........',
+        '...........3333333333...........',
+        '..........333333333333..........',
+        '..........33........33..........',
+        '.........33..........33.........',
+        '.........33..........33.........',
+        '.........33..........33.........',
+        '.........33..........33.........',
+        '..........3..........3..........',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'SPIKY', rows: [
+        '................................',
+        '................................',
+        '.............3.33.3.............',
+        '........3.3.3......3.3.3........',
+        '........333.33333333.333........',
+        '........3333333333333333........',
+        '.......333333333333333333.......',
+        '........333333....333333........',
+        '........3333........3333........',
+        '.......3333..........3333.......',
+        '........333..........333........',
+        '........333..........333........',
+        '.......3..3..........3..3.......',
+        '.......3................3.......',
+        '......33................33......',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'LONG', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '...........33......33...........',
+        '..........3.33333333.3..........',
+        '.........33333333333333.........',
+        '........3333333333333333........',
+        '........3333333333333333........',
+        '........3333........3333........',
+        '.......3333..........3333.......',
+        '.......3333..........3333.......',
+        '.......3333..........3333.......',
+        '.......3..3..........3..3.......',
+        '.......3................3.......',
+        '.......3................3.......',
+        '.......3................3.......',
+        '.......33..............33.......',
+        '.......333............333.......',
+        '.......333............333.......',
+        '......33333..........33333......',
+        '.....333333..........333333.....',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'BUN', rows: [
+        '................................',
+        '...............22...............',
+        '...............22...............',
+        '.............222222.............',
+        '...........2222222222...........',
+        '..........222222222222..........',
+        '..........222222222222..........',
+        '.........222...22...222.........',
+        '.........22..........22.........',
+        '.........22..........22.........',
+        '.........22..........22.........',
+        '.........22..........22.........',
+        '..........2..........2..........',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] }
+    ]
+  },
+  {
+    key: 'eyes', label: 'EYES',
+    options: [
+      { name: 'DOT', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '..............3...3.............',
+        '.............33..33.............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'HAPPY', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.............33..33.............',
+        '............3......3............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'SHADES', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '..........3..........3..........',
+        '...........3323333323...........',
+        '...........3323..3323...........',
+        '...........3323..3323...........',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'SLEEPY', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '............020..020............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] }
+    ]
+  },
+  {
+    key: 'mouth', label: 'MOUTH',
+    options: [
+      { name: 'SMILE', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.............333333.............',
+        '..............3333..............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'OPEN', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '...............33...............',
+        '...............33...............',
+        '...............33...............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'SMIRK', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.................3..............',
+        '...............33...............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'FLAT', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '...............22...............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] }
+    ]
+  },
+  {
+    key: 'extra', label: 'EXTRA',
+    options: [
+      { name: 'BLUSH', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '............22....22............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'FRECKLES', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '...........2.2....2.2...........',
+        '............2......2............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'BANDAGE', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.................0.0............',
+        '..................0.............',
+        '.................0.0............',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'HEADSET', rows: [
+        '................................',
+        '............22222222............',
+        '...........2........2...........',
+        '..........2..........2..........',
+        '.........2............2.........',
+        '........2..............2........',
+        '.......2................2.......',
+        '.......2................2.......',
+        '.......2................2.......',
+        '.......2................2.......',
+        '.......2................2.......',
+        '.......2................2.......',
+        '......22................22......',
+        '......22................22......',
+        '......22................22......',
+        '......22................22......',
+        '......222..............222......',
+        '.........................2......',
+        '.........................2......',
+        '.........................2......',
+        '..........................2.....',
+        '..........................2.....',
+        '..........................2.....',
+        '...........................2....',
+        '............................2...',
+        '.............................2..',
+        '..............................2.',
+        '...............................2',
+        '................................',
+        '................................',
+        '................................',
+        '................................'
+      ] },
+      { name: 'NONE', rows: null }
+    ]
+  },
+  {
+    key: 'outfit', label: 'OUTFIT',
+    options: [
+      { name: 'TEE', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '......33333..........33333......',
+        '....332222233......332222233....',
+        '...32222222223333332222222223...',
+        '...32222222222222222222222223...',
+        '..3222222222222222222222222223..',
+        '..3222222222222222222222222223..',
+        '.322222232222222222222223222223.'
+      ] },
+      { name: 'HOODIE', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.........33333333333333.........',
+        '........3222222222222223........',
+        '.......322333333333333223.......',
+        '.......322222222222222223.......',
+        '......33333222222222233333......',
+        '....332222233222222332222233....',
+        '...32222222223333332222222223...',
+        '...32222222222222222222222223...',
+        '..3222222222222222222222222223..',
+        '..3222222222222222222222222223..',
+        '.322222232222222222222223222223.'
+      ] },
+      { name: 'ARMOR', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '.....333................333.....',
+        '...33222333333333333333322233...',
+        '..3222223222222222222223222223..',
+        '.322222232222222222222232222223.',
+        '32222233322332222223322333222223',
+        '32223322332233333333223322332223',
+        '33332223223222322322232232223333',
+        '32232232222322233222322223223223',
+        '32223322222232222223222222332223',
+        '32222322222223222232222222322223'
+      ] },
+      { name: 'STRIPES', rows: [
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '................................',
+        '........33............33........',
+        '.....333222..........222333.....',
+        '...3311111111......1111111133...',
+        '..3222222222222222222222222223..',
+        '..3111111111111111111111111113..',
+        '.322222222222222222222222222223.',
+        '.311111111111111111111111111113.'
+      ] }
+    ]
+  },
+  {
+    key: 'backdrop', label: 'BACKDROP',
+    options: [
+      { name: 'SNOW', rows: [
+        '11111111111111111111111111111111',
+        '11111110111111111111111111111111',
+        '11011111111101111111111011111101',
+        '11111111111111111101111111111111',
+        '11111111111111111111111111111111',
+        '10111111111111111111111111111111',
+        '11111110111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111011111',
+        '11011111111101111111011111111111',
+        '11111111111111111111111111111111',
+        '11111101111111111111111111111111',
+        '11111111111111111111111111111011',
+        '11111111111111111111111111111111',
+        '11111111111111011111111011111111',
+        '11110111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111101',
+        '11111111111111110111111101111111',
+        '11011111101111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111101',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111'
+      ] },
+      { name: 'SUNRAY', rows: [
+        '00011111111111111111111111111111',
+        '00001000000000000000000000000000',
+        '00011111111111111111111111111111',
+        '10111111111111111111111111111111',
+        '11110111111111111111111111111111',
+        '10111011111111111111111111111111',
+        '10111101111111111111111111111111',
+        '10111110111111111111111111111111',
+        '10111111001111111111111111111111',
+        '10111111110111111111111111111111',
+        '10111111111011111111111111111111',
+        '10111111111101111111111111111111',
+        '10111111111110111111111111111111',
+        '10111111111111011111111111111111',
+        '10111111111111101111111111111111',
+        '10111111111111110111111111111111',
+        '10111111111111111011111111111111',
+        '10111111111111111100111111111111',
+        '10111111111111111110111111111111',
+        '10111111111111111111011111111111',
+        '10111111111111111111101111111111',
+        '10111111111111111111110111111111',
+        '10111111111111111111111011111111',
+        '10111111111111111111111101111111',
+        '10111111111111111111111110111111',
+        '10111111111111111111111111011111',
+        '10111111111111111111111111101111',
+        '10111111111111111111111111110111',
+        '10111111111111111111111111111011',
+        '10111111111111111111111111111101',
+        '10111111111111111111111111111110',
+        '10111111111111111111111111111111'
+      ] },
+      { name: 'PEAKS', rows: [
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111110',
+        '11111111111111111111111111111100',
+        '11111111111111111111111111111000',
+        '11111111111111111111111111110000',
+        '11111111111111111111111111133333',
+        '11101111111111111111111111333333',
+        '11000111111111111111111113333333',
+        '10000011111111111111111133333333',
+        '13333311111111111111111333333333',
+        '33333331111111111111113333333333',
+        '33333333111111111111133333333333',
+        '33333333311111111111333333333333',
+        '33333333331111111113333333333333',
+        '33333333333111111133333333333333',
+        '33333333333311111333333333333333',
+        '33333333333331113333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333',
+        '33333333333333333333333333333333'
+      ] },
+      { name: 'DUNGEON', rows: [
+        '11111111111111111111111111111111',
+        '11111111111111111111111111111111',
+        '00000000000000000000000000000000',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '00000000000000000000000000000000',
+        '11111101111111100111111110111111',
+        '11111101111111100111111110111111',
+        '11111101111111100111111110111111',
+        '00000000000000000000000000000000',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '00000000000000000000000000000000',
+        '11111101111111100111111110111111',
+        '11111101111111100111111110111111',
+        '11111101111111100111111110111111',
+        '00000000000000000000000000000000',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '00000000000000000000000000000000',
+        '11111111111111100111111111111111',
+        '11111111111111100111111111111111',
+        '11111111111111100111111111111111',
+        '00000000000000000000000000000000',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '11011111111011111111011111111011',
+        '00000000000000000000000000000000',
+        '11111111111111111111111111111111'
+      ] }
+    ]
+  }
+];
+
+const state = {};
+PARTS.forEach(part => { state[part.key] = 0; });
+let cursor = 0;
+
+/* ---------- Drawing ---------- */
+
+function draw(ctx) {
+  ctx.clearRect(0, 0, SIZE, SIZE);
+  DRAW_ORDER.forEach(key => {
+    const part = PARTS.find(p => p.key === key);
+    const rows = part.options[state[key]].rows;
+    if (!rows) return;
+    rows.forEach((row, y) => {
+      for (let x = 0; x < SIZE; x++) {
+        const c = row[x];
+        if (c === '.') continue;
+        ctx.fillStyle = PALETTE[+c];
+        ctx.fillRect(x, y, 1, 1);
+      }
+    });
   });
-  ul.onclick=ev=>{
-    const row=ev.target.closest('.row');if(!row)return;
-    cur=+row.dataset.i;
-    const d=ev.target.closest('.arr');
-    if(d)change(+d.dataset.d);else sync();
-  };
-  sync();
 }
-function sync(){
-  document.querySelectorAll('.row').forEach((row,i)=>{
-    row.classList.toggle('on',i==cur);
-    row.querySelector('.val').textContent=OPTS[i].n[S[OPTS[i].k]];
+
+/* ---------- UI ---------- */
+
+const $ = id => document.getElementById(id);
+
+function render() {
+  ['big', 'small', 'rc'].forEach(id => draw($(id).getContext('2d')));
+}
+
+function sync() {
+  document.querySelectorAll('.row').forEach((row, i) => {
+    const part = PARTS[i];
+    row.classList.toggle('on', i === cursor);
+    row.querySelector('.lab').textContent = part.label;
+    row.querySelector('.val').textContent = part.options[state[part.key]].name;
+    row.querySelectorAll('.arr').forEach(a => { a.style.visibility = part.options.length > 1 ? 'visible' : 'hidden'; });
   });
   render();
 }
-function change(d){
-  const o=OPTS[cur],n=o.n.length;
-  S[o.k]=(S[o.k]+d+n)%n;sync();
+
+function change(step) {
+  const part = PARTS[cursor];
+  const count = part.options.length;
+  state[part.key] = (state[part.key] + step + count) % count;
+  sync();
 }
-document.addEventListener('keydown',ev=>{
-  if(ev.target.id=='name'||document.getElementById('ready').classList.contains('show'))return;
-  if(ev.key=='ArrowUp'){cur=(cur+OPTS.length-1)%OPTS.length;sync();ev.preventDefault()}
-  if(ev.key=='ArrowDown'){cur=(cur+1)%OPTS.length;sync();ev.preventDefault()}
-  if(ev.key=='ArrowLeft'){change(-1);ev.preventDefault()}
-  if(ev.key=='ArrowRight'){change(1);ev.preventDefault()}
+
+function buildRows() {
+  const list = $('rows');
+  PARTS.forEach((part, i) => {
+    const item = document.createElement('li');
+    item.innerHTML = `<div class="row" data-i="${i}" role="button" tabindex="0"><span class="lab"></span>` +
+      `<button class="arr" data-d="-1" aria-label="Previous ${part.label}">&lt;</button><span class="val"></span>` +
+      `<button class="arr" data-d="1" aria-label="Next ${part.label}">&gt;</button></div>`;
+    list.appendChild(item);
+  });
+  list.onclick = ev => {
+    const row = ev.target.closest('.row');
+    if (!row) return;
+    cursor = +row.dataset.i;
+    const arrow = ev.target.closest('.arr');
+    arrow ? change(+arrow.dataset.d) : sync();
+  };
+  sync();
+}
+
+document.addEventListener('keydown', ev => {
+  if ($('ready').classList.contains('show')) return;
+  const actions = {
+    ArrowUp: () => { cursor = (cursor + PARTS.length - 1) % PARTS.length; sync(); },
+    ArrowDown: () => { cursor = (cursor + 1) % PARTS.length; sync(); },
+    ArrowLeft: () => change(-1),
+    ArrowRight: () => change(1)
+  };
+  if (actions[ev.key]) { actions[ev.key](); ev.preventDefault(); }
 });
-document.getElementById('rand').onclick=()=>{
-  OPTS.forEach(o=>S[o.k]=Math.floor(Math.random()*o.n.length));sync();
+
+$('rand').onclick = () => {
+  PARTS.forEach(part => { state[part.key] = Math.floor(Math.random() * part.options.length); });
+  sync();
 };
-document.getElementById('start').onclick=()=>{
-  const nm=(document.getElementById('name').value.trim()||'HERO').toUpperCase();
-  document.getElementById('rtext').innerHTML='WELCOME,<br>'+nm.replace(/[<>&]/g,'')+'!<br><br><span class="press">ADVENTURE AWAITS</span>';
-  document.getElementById('ready').classList.add('show');
-};
-document.getElementById('back').onclick=()=>document.getElementById('ready').classList.remove('show');
+$('start').onclick = () => $('ready').classList.add('show');
+$('back').onclick = () => $('ready').classList.remove('show');
+
 buildRows();
 </script>
 </body>
