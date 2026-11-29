@@ -15,7 +15,7 @@ A tiny 32x32 pixel avatar maker with a retro Game Boy look, drawn in just four s
 - START screen that shows your finished avatar
 - Keyboard controls: up and down pick an option, left and right change it
 - Responsive layout that stacks on small screens
-
+- Custom pixel font (PixelSensei), embedded in the page
 ## Palette
 
 | Shade    | Hex       |
@@ -38,7 +38,11 @@ All the drawing code lives in the script at the bottom of `index.html`:
 - Add choices to the `OPTIONS` list.
 - Each sprite part has its own function, such as `drawHair` or `drawFace`.
 - Colors are indexed 0 to 3 in `PALETTE`, from lightest to darkest.
+- 
+## Credits
 
+Font: PixelSensei, a custom pixel font by The Pixel Sensei. It is drawn on a 16-pixel grid and embedded in the page as base64 WOFF2.
+Art and code: made with Claude.
 ## License
 
 MIT. Use it, remix it, make it yours.
