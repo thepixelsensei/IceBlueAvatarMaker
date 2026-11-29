@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero Creator 32x32</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#dcecf5; --shell:#c9d6de; --shell-edge:#9fb1bd; --label:#3d5566;
+  --c0:#e6f7ff; --c1:#a5d8f0; --c2:#3d86b8; --c3:#0c2848;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b1620;--shell:#aebcc6;--shell-edge:#7c8d99;--label:#2d4352}}
+:root[data-theme="dark"]{--page:#0b1620;--shell:#aebcc6;--shell-edge:#7c8d99;--label:#2d4352}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--page);display:flex;align-items:center;justify-content:center;padding:16px;
+  font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;color:var(--c3);image-rendering:pixelated}
+main{width:100%;max-width:380px}
+.screen{box-shadow:0 6px 0 var(--c3);background:var(--c1);border:3px solid var(--c3);padding:10px;position:relative;min-height:380px}
+h1{font-size:11px;margin:0 0 10px;text-align:center;color:var(--c3);letter-spacing:1px}
+.top{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.frame{background:var(--c0);border:3px solid var(--c3);padding:4px;box-shadow:3px 3px 0 var(--c2)}
+#big{display:block;width:160px;height:160px;image-rendering:pixelated}
+.side{flex:1;min-width:0;font-size:8px;line-height:1.7}
+.side label{display:block;margin-bottom:4px}
+#name{width:100%;font:inherit;font-size:10px;background:var(--c0);color:var(--c3);border:3px solid var(--c3);padding:6px;text-transform:uppercase;outline:none}
+#name:focus{box-shadow:0 0 0 2px var(--c2)}
+.actual{display:flex;align-items:center;gap:8px;margin-top:10px}
+#small{width:32px;height:32px;display:block;image-rendering:pixelated;border:2px solid var(--c3);background:var(--c1)}
+.rows{list-style:none;margin:0 0 10px;padding:0}
+.row{display:flex;align-items:center;font-size:8px;padding:5px 4px;cursor:pointer;border:0;background:none;width:100%;text-align:left;font-family:inherit;color:var(--c3)}
+.row .cur{width:14px;visibility:hidden}
+.row.on{background:var(--c3);color:var(--c0)}
+.row.on .cur{visibility:visible;animation:blink 0.8s steps(2) infinite}
+.row .lab{width:92px}
+.row .val{flex:1;text-align:center}
+.arr{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px 6px;font-size:9px}
+.arr:focus-visible,.btn:focus-visible,.row:focus-visible{outline:2px dashed var(--c2);outline-offset:1px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;font:inherit;font-size:9px;padding:9px 4px;background:var(--c0);color:var(--c3);border:3px solid var(--c3);box-shadow:3px 3px 0 var(--c3);cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.go{background:var(--c3);color:var(--c0)}
+.ready{position:absolute;inset:0;background:var(--c1);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:14px}
+.ready.show{display:flex}
+.ready canvas{width:192px;height:192px;image-rendering:pixelated;background:var(--c0);border:3px solid var(--c3);padding:4px;animation:bob 0.6s steps(2) infinite}
+.ready p{font-size:9px;line-height:1.8;margin:0}
+.ready .press{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+    <div class="screen" id="screen">
+      <h1>CREATE YOUR HERO</h1>
+      <div class="top">
+        <div class="frame"><canvas id="big" width="32" height="32"></canvas></div>
+        <div class="side">
+          <label for="name">NAME</label>
+          <input id="name" maxlength="8" value="FROST" autocomplete="off" spellcheck="false">
+          <div class="actual"><canvas id="small" width="32" height="32"></canvas><span>32x32</span></div>
+        </div>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <div class="btns">
+        <button class="btn" id="rand">RANDOM</button>
+        <button class="btn go" id="start">START</button>
+      </div>
+      <div class="ready" id="ready">
+        <canvas id="rc" width="32" height="32"></canvas>
+        <p id="rtext"></p>
+        <button class="btn" id="back" style="flex:none;padding:9px 14px">EDIT HERO</button>
+      </div>
+    </div>
+</main>
+<script>
+const P=['#e6f7ff','#a5d8f0','#3d86b8','#0c2848'];
+const OPTS=[
+ {k:'skin',l:'SKIN',n:['FROST','SLATE']},
+ {k:'hair',l:'HAIR',n:['SHORT','SPIKY','LONG','CAP','BUN','BALD']},
+ {k:'hc',l:'HAIR HUE',n:['NIGHT','STORM','SNOW']},
+ {k:'eyes',l:'EYES',n:['DOT','TALL','HAPPY','SHADES']},
+ {k:'mouth',l:'MOUTH',n:['SMILE','FLAT','OPEN','SMIRK']},
+ {k:'outfit',l:'OUTFIT',n:['TEE','ARMOR','HOOD','STRIPE']},
+ {k:'extra',l:'EXTRA',n:['NONE','BLUSH','FRECKLES','HEADSET']},
+ {k:'bg',l:'BACKDROP',n:['SNOW','PLAIN','NIGHT','PEAKS','DUNGEON','SUNRAY']}
+];
+const SKIN=[0,2],HC=[3,2,0];
+const S={skin:0,hair:0,hc:0,eyes:0,mouth:0,outfit:0,extra:0,bg:0};
+let cur=0;
+
+const W=32,HL={3:2,2:0,0:1};
+function draw(ctx){
+  const g=new Array(W*W).fill(1),L=new Array(W*W).fill(0),M=new Array(W*W).fill(0);
+  const ok=(x,y)=>x>=0&&y>=0&&x<W&&y<W;
+  const px=(x,y,c)=>{if(ok(x,y)){g[y*W+x]=c;L[y*W+x]=1}};
+  const r=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)};
+  const sym=(x,y,w,h,c)=>{r(x,y,w,h,c);r(W-x-w,y,w,h,c)};
+  const sk=SKIN[S.skin],h=HC[S.hc],hl=HL[h];
+  const bcol=sk==0?(h==0?2:3):3, shade=sk==0?1:3;
+  // background sparkles
+  const bg=S.bg,B=(x,y,c)=>{if(ok(x,y))g[y*W+x]=c};
+  const dots=(a,c)=>a.forEach(p=>B(p[0],p[1],c));
+  if(bg==0||bg==3)dots([[3,3],[27,4],[5,19],[28,17],[2,11],[29,10],[7,28],[24,2],[1,24]],0);
+  if(bg==2){for(let i=0;i<W*W;i++)g[i]=3;
+    dots([[3,3],[27,4],[5,19],[28,17],[2,11],[29,10],[7,28],[24,2],[1,24],[20,1]],0);
+    dots([[6,7],[26,9],[3,15],[29,22],[11,1],[4,26],[28,28],[1,5]],2)}
+  if(bg==3)for(let x=0;x<W;x++){const t=Math.min(12+Math.abs(x-3),9+Math.abs(x-28),19+Math.abs(x-15));
+    for(let y=t;y<W;y++)B(x,y,(t<14&&y<t+3)?0:2)}
+  if(bg==4)for(let y=0;y<W;y++)for(let x=0;x<W;x++){const row=y>>2,off=row%2?4:0;
+    B(x,y,(y%4==3||(x+off)%8==7)?3:(y%4==0?1:2))}
+  if(bg==5)for(let y=0;y<W;y++)for(let x=0;x<W;x++)B(x,y,((x+y)>>2)%2?0:1);
+  // neck
+  r(12,21,8,3,3);r(13,21,6,3,sk);r(13,22,6,1,shade);
+  // body
+  r(3,24,26,8,3);sym(3,24,2,1,1);sym(3,25,1,1,1);sym(4,25,1,1,3);
+  const o=S.outfit;
+  if(o==0){r(4,25,24,6,2);sym(9,25,1,3,3)}
+  if(o==1){r(4,25,24,6,0);sym(4,25,5,3,2);r(15,27,2,4,3);r(4,29,24,1,2)}
+  if(o==2){r(4,25,24,6,3);sym(13,27,1,4,0);r(11,29,10,1,2)}
+  if(o==3)for(let y=25;y<31;y++)r(4,y,24,1,y%2?0:2);
+  r(12,24,8,3,3);r(13,24,6,2,sk);r(14,26,4,1,sk);
+  // ears + head
+  sym(6,11,3,5,3);sym(7,12,2,3,sk);
+  r(8,6,16,16,3);r(9,7,14,14,sk);
+  sym(8,6,2,1,1);sym(8,20,2,2,1);sym(9,21,1,1,1);sym(9,7,1,1,3);sym(9,20,1,1,3);
+  r(10,21,12,1,3);
+  // face
+  if(S.extra==1)sym(10,16,3,2,1);
+  if(S.extra==2){const c=sk==0?2:3;sym(10,15,1,1,c);sym(12,15,1,1,c);sym(11,16,1,1,c)}
+  sym(11,10,3,1,bcol);
+  const e=S.eyes;
+  if(e==0){sym(12,12,2,2,3);px(12,12,0);px(18,12,0)}
+  if(e==1){sym(12,11,2,4,3);px(12,11,0);px(18,11,0)}
+  if(e==2){sym(11,13,1,1,3);sym(12,12,2,1,3);sym(14,13,1,1,3)}
+  if(e==3){sym(10,11,5,3,3);r(15,11,2,1,3);px(11,11,2);px(18,11,2)}
+  r(15,16,2,1,shade);
+  const m=S.mouth;
+  if(m==0){sym(12,17,1,1,3);sym(13,18,1,1,3);r(14,18,4,1,3)}
+  if(m==1)r(13,18,6,1,3);
+  if(m==2){r(13,17,6,1,3);sym(13,18,1,1,3);r(14,18,4,1,0);r(14,19,4,1,3);r(15,19,2,1,2)}
+  if(m==3){r(13,18,5,1,3);px(18,17,3);px(19,16,3)}
+  // hair (auto outlined)
+  const hr=(x,y,w,hh)=>{r(x,y,w,hh,h);for(let j=0;j<hh;j++)for(let i=0;i<w;i++)if(ok(x+i,y+j))M[(y+j)*W+x+i]=1};
+  const k=S.hair;
+  const base=()=>{hr(9,3,14,1);hr(8,4,16,3);hr(9,7,14,2);hr(8,7,1,4);hr(23,7,1,4);hr(9,9,5,1);hr(20,9,3,1)};
+  if(k==0||k==2||k==4)base();
+  if(k==2){hr(6,8,3,15);hr(23,8,3,15)}
+  if(k==4){hr(14,0,4,1);hr(13,1,6,2)}
+  if(k==1){[8,12,16,20].forEach(x=>{hr(x+1,1,2,1);hr(x,2,4,3)});hr(8,5,16,2);hr(9,7,14,2);hr(8,7,1,4);hr(23,7,1,4);[9,13,17,21].forEach(x=>hr(x,9,2,1))}
+  if(k==3){hr(9,3,14,1);hr(8,4,16,4);hr(14,2,4,1)}
+  for(let i=0;i<W*W;i++)if(M[i]){const x=i%W,y=(i/W)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(d=>{const a=x+d[0],b=y+d[1];if(ok(a,b)&&!L[b*W+a]&&!M[b*W+a])g[b*W+a]=3})}
+  if(k!=5){r(11,4,5,1,hl);px(10,5,hl);if(k==1){px(13,3,hl);px(17,3,hl)}}
+  if(k==3)r(7,8,18,2,3);
+  // headset
+  if(S.extra==3){r(8,2,16,1,3);sym(6,3,2,1,3);sym(5,4,1,6,3);sym(4,10,3,7,3);sym(5,11,1,3,2)}
+  for(let i=0;i<W*W;i++){ctx.fillStyle=P[g[i]];ctx.fillRect(i%W,(i/W)|0,1,1)}
+}
+function render(){
+  ['big','small','rc'].forEach(id=>{const c=document.getElementById(id).getContext('2d');draw(c)});
+}
+function buildRows(){
+  const ul=document.getElementById('rows');ul.innerHTML='';
+  OPTS.forEach((o,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<div class="row" data-i="${i}" role="button" tabindex="0"><span class="cur">▶</span><span class="lab">${o.l}</span><button class="arr" data-d="-1" aria-label="Previous ${o.l}">◀</button><span class="val"></span><button class="arr" data-d="1" aria-label="Next ${o.l}">▶</button></div>`;
+    ul.appendChild(li);
+  });
+  ul.onclick=ev=>{
+    const row=ev.target.closest('.row');if(!row)return;
+    cur=+row.dataset.i;
+    const d=ev.target.closest('.arr');
+    if(d)change(+d.dataset.d);else sync();
+  };
+  sync();
+}
+function sync(){
+  document.querySelectorAll('.row').forEach((row,i)=>{
+    row.classList.toggle('on',i==cur);
+    row.querySelector('.val').textContent=OPTS[i].n[S[OPTS[i].k]];
+  });
+  render();
+}
+function change(d){
+  const o=OPTS[cur],n=o.n.length;
+  S[o.k]=(S[o.k]+d+n)%n;sync();
+}
+document.addEventListener('keydown',ev=>{
+  if(ev.target.id=='name'||document.getElementById('ready').classList.contains('show'))return;
+  if(ev.key=='ArrowUp'){cur=(cur+OPTS.length-1)%OPTS.length;sync();ev.preventDefault()}
+  if(ev.key=='ArrowDown'){cur=(cur+1)%OPTS.length;sync();ev.preventDefault()}
+  if(ev.key=='ArrowLeft'){change(-1);ev.preventDefault()}
+  if(ev.key=='ArrowRight'){change(1);ev.preventDefault()}
+});
+document.getElementById('rand').onclick=()=>{
+  OPTS.forEach(o=>S[o.k]=Math.floor(Math.random()*o.n.length));sync();
+};
+document.getElementById('start').onclick=()=>{
+  const nm=(document.getElementById('name').value.trim()||'HERO').toUpperCase();
+  document.getElementById('rtext').innerHTML='WELCOME,<br>'+nm.replace(/[<>&]/g,'')+'!<br><br><span class="press">ADVENTURE AWAITS</span>';
+  document.getElementById('ready').classList.add('show');
+};
+document.getElementById('back').onclick=()=>document.getElementById('ready').classList.remove('show');
+buildRows();
+</script>
+</body>
+</html>
